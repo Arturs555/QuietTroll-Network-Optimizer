@@ -1,0 +1,64 @@
+name: Build Optimizer for Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-exe.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Package the full application
+        run: |
+          python -m pip install pyinstaller==6.16.0
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --uac-admin --noupx --name QuietTroll_Optimizer_v2_1 QuietTroll_Optimizer_v2_1.py
+      - name: Check packaged executable
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path dist/QuietTroll_Optimizer_v2_1.exe).Path
+          Get-FileHash $exe -Algorithm SHA256
+          $p = Start-Process $exe -PassThru
+          try {
+            for ($i=0; $i -lt 45; $i++) {
+              Start-Sleep 1
+              $window = Get-Process -Name QuietTroll_Optimizer_v2_1 -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like '*Network Optimizer 2.1*' }
+              if ($window) { Write-Output $window.MainWindowTitle; break }
+              if ($p.HasExited) { break }
+            }
+            if (!$window) { throw 'Window title not detected on headless runner' }
+          } finally {
+            if (!$p.HasExited) { taskkill /PID $p.Id /T /F | Out-Null }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuietTroll-Optimizer-2.1-Windows-x64
+          path: dist/QuietTroll_Optimizer_v2_1.exe
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.run_number == 1
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: QuietTroll-Optimizer-2.1-Windows-x64
+      - name: Publish Windows x64 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum QuietTroll_Optimizer_v2_1.exe > SHA256SUMS.txt
+          gh release create v2.1 QuietTroll_Optimizer_v2_1.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Quiet_Troll Network Optimizer 2.1" --notes "Full Windows x64 edition. No Python installation required. Unsigned binary. Adapter changes temporarily interrupt the network connection."
+          gh release view v2.1 --repo "$GITHUB_REPOSITORY" --json url,assets

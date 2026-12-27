@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.json
+build/\ndist/\n*.spec\n

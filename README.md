@@ -1,14 +1,25 @@
 # Quiet_Troll Network Optimizer 2.1
 
-Полная версия утилиты для Windows 10/11. Основной файл — [QuietTroll_Optimizer_v2_1.py](QuietTroll_Optimizer_v2_1.py).
+Утилита для Windows 10 и 11. Измеряет пинг, джиттер и потери пакетов, показывает маршрут и позволяет включить игровой профиль сетевой карты или вернуть прежние настройки.
 
-## Windows x64
+## Скачивание и запуск на Windows x64
 
-[Скачать QuietTroll_Optimizer_v2_1.zip](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/download/v2.1/QuietTroll_Optimizer_v2_1.zip) · [Релиз и контрольная сумма SHA-256](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/tag/v2.1)
+[**Скачать QuietTroll_Optimizer_v2_1.zip**](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/download/v2.1/QuietTroll_Optimizer_v2_1.zip) · [Релиз v2.1 и контрольные суммы SHA-256](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/tag/v2.1)
 
-Для EXE установка Python не нужна. Исполняемый файл без цифровой подписи. При запуске подтверди запрос прав администратора. Перезапуск адаптера временно прерывает связь. Закрой другие экземпляры Optimizer и Gaming Mode.
+В архиве находится готовая программа. Устанавливать Python не нужно.
+
+1. Скачай ZIP-архив и выбери **«Извлечь всё…»** в контекстном меню файла.
+2. Закрой другие экземпляры Optimizer и Gaming Mode.
+3. Открой распакованную папку и запусти `QuietTroll_Optimizer_v2_1.exe`.
+4. Подтверди запрос прав администратора Windows.
+
+Исполняемый файл без цифровой подписи. Для проверки архива используй SHA-256 рядом с файлом `QuietTroll_Optimizer_v2_1.zip` на странице релиза.
+
+**При перезапуске сетевого адаптера соединение временно прерывается.** Меняй настройки до начала матча и вне удалённой сессии.
 
 ## Запуск из исходников
+
+Основной файл — [QuietTroll_Optimizer_v2_1.py](QuietTroll_Optimizer_v2_1.py).
 
 Установи Python 3.9 или новее с Tk. Сторонние пакеты не нужны. Запусти файл двойным кликом или из PowerShell в папке проекта.
 

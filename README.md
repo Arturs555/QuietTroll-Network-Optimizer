@@ -4,7 +4,7 @@
 
 ## Windows x64
 
-[Скачать QuietTroll_Optimizer_v2_1.exe](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/download/v2.1/QuietTroll_Optimizer_v2_1.exe) · [Релиз и контрольная сумма SHA-256](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/tag/v2.1)
+[Скачать QuietTroll_Optimizer_v2_1.zip](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/download/v2.1/QuietTroll_Optimizer_v2_1.zip) · [Релиз и контрольная сумма SHA-256](https://github.com/Arturs555/QuietTroll-Network-Optimizer/releases/tag/v2.1)
 
 Для EXE установка Python не нужна. Исполняемый файл без цифровой подписи. При запуске подтверди запрос прав администратора. Перезапуск адаптера временно прерывает связь. Закрой другие экземпляры Optimizer и Gaming Mode.
 
